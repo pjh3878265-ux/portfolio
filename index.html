@@ -111,7 +111,7 @@
         </h1>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
           영상 연출 · 편집 · 촬영 제작을 수행하는 <strong class="text-white font-semibold">박지훈(PARK JIHUN)</strong>입니다.
-          인제대학교 멀티미디어학부 모션미디어 전공(27년 2월 졸업 예정)으로, 단편영화·홍보영상·3D AI 애니메이션·오페라 무대 영상까지 기획부터 최종 마스터링까지 현장 경험을 쌓아왔습니다.
+          인제대학교 멀티미디어학부 모션미디어 전공(27년 2월 졸업 예정)으로, 단편영화·홍보영상·3D AI 애니메이션·오페라 무대 영상 등 다양한 장르에서 기획부터 최종 마스터링까지 현장 경험을 쌓아왔습니다.
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -154,7 +154,7 @@
         </div>
 
         <!-- Filter Tabs -->
-        <div class="inline-flex p-1 rounded-xl bg-[#12141b] border border-white/10 self-start">
+        <div class="inline-flex flex-wrap sm:flex-nowrap p-1 rounded-xl bg-[#12141b] border border-white/10 self-start">
           <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-amber-400 text-slate-950 transition-colors cursor-pointer">전체 (8)</button>
           <button type="button" data-filter="team" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer">팀 프로젝트 (6)</button>
           <button type="button" data-filter="solo" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer">개인 제작 (2)</button>
@@ -253,7 +253,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[#0a0b0f] border border-white/10">
               <div>
                 <div class="text-xs text-slate-400">전화번호</div>
-                <a href="tel:01020808265" class="text-base font-semibold text-white hover:text-amber-300 transition-colors">010 2080 8265</a>
+                <a href="tel:01020808265" class="text-base font-semibold text-white hover:text-amber-300 transition-colors">010-2080-8265</a>
               </div>
               <button type="button" data-copy="010-2080-8265" class="copy-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-200 border border-white/10 cursor-pointer">복사</button>
             </div>
@@ -264,7 +264,7 @@
                 <a href="mailto:pmj8265@naver.com" class="text-base font-semibold text-white hover:text-amber-300 transition-colors">pmj8265@naver.com</a>
               </div>
               <div class="flex items-center gap-2">
-                <a href="mailto:pmj8265@naver.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%A7%80%ED%9B%88%EB%8B%98%EA%BB%98"
+                <a href="mailto:pmj8265@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%C2%B7%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%A7%80%ED%9B%88%EB%8B%98%EA%BB%98"
                   class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-xs text-sky-200 border border-sky-400/30">메일 보내기</a>
                 <button type="button" data-copy="pmj8265@naver.com" class="copy-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-200 border border-white/10 cursor-pointer">복사</button>
               </div>
@@ -277,7 +277,7 @@
             <span class="inline-block px-2.5 py-1 rounded-md bg-amber-400/15 text-amber-300 font-mono-code text-xs mb-4">RESUME · PORTFOLIO PDF</span>
             <h3 class="text-xl sm:text-2xl font-bold text-white">원본 이력서 · 자기소개서</h3>
             <p class="text-sm text-slate-300 mt-3 leading-relaxed">
-              첨부된 공식 포트폴리오·자기소개서 원본 PDF(<span class="font-mono-code text-xs text-slate-200">20212714_박지훈_포트폴리오.pdf</span>)를 바로 내려받을 수 있습니다.
+              첨부된 공식 포트폴리오·자기소개서 원본 이력서 PDF를 바로 내려받을 수 있습니다.
             </p>
           </div>
 
@@ -311,7 +311,7 @@
           <p id="modalRole" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
         </div>
         <button id="closeModalBtn" type="button" aria-label="팝업 닫기"
-          class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0">
+          class="p-2.5 sm:p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -321,21 +321,9 @@
         <!-- Video Stage -->
         <div id="videoStage" class="rounded-xl overflow-hidden bg-[#08090d] border border-white/10"></div>
 
-        <!-- External Link & Instant Preview Helper -->
-        <div id="videoActionBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#0b0d12] border border-white/10">
+        <!-- External Video Link Bar -->
+        <div id="videoActionBar" class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[#0b0d12] border border-white/10">
           <div id="externalVideoLinkWrap" class="text-xs text-slate-400"></div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 cursor-pointer">
-              <input id="localVideoInput" type="file" accept="video/*" class="hidden" />
-              <span>로컬 영상 파일로 미리보기</span>
-            </label>
-            <div class="flex items-center gap-1.5">
-              <input id="ytUrlInput" type="url" placeholder="YouTube 또는 Google Drive 링크"
-                class="w-44 sm:w-52 px-2.5 py-1.5 rounded-lg bg-[#12141b] border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-              <button id="ytTestBtn" type="button"
-                class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-semibold text-xs hover:bg-amber-300 cursor-pointer">재생</button>
-            </div>
-          </div>
         </div>
 
         <!-- Project Description -->
@@ -348,7 +336,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-400/40 text-sm text-white shadow-xl"></div>
+  <div id="toast" class="hidden fixed bottom-6 left-4 right-4 text-center sm:left-auto sm:right-6 sm:text-left z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-400/40 text-sm text-white shadow-xl"></div>
 
   <script>
     // =========================================================================
@@ -368,7 +356,7 @@
           '《인제전》 출연 및 촬영 스태프 경험을 바탕으로 후속작 《인제전2》의 제작에 참여했습니다.',
           '각 학과의 매력과 특징을 흥미롭게 시각화해 공식 채널에 공개할 고품질 홍보영상을 제작했습니다.',
           '학과 정보를 단순 나열하지 않고, 배우와 현장 앵글을 통해 대중의 이목을 끄는 방법을 고민했습니다.',
-          '《인제전》 외 도입과 촬영 스태프로 제작 과정을 익히고, 《인제전2》에서는 배우 섭외 조율과 직접 촬영을 맡았습니다.',
+          '《인제전》 출연과 촬영 스태프로 제작 과정을 익히고, 《인제전2》에서는 배우 섭외 조율과 직접 촬영을 맡았습니다.',
           '두 편 모두 제작을 완료해 인제대학교 공식 유튜브 채널에 공개했습니다.'
         ],
         videos: [
@@ -386,7 +374,7 @@
         summary: '졸업전시회 관람객에게 선보일 단편영화를 1인 제작 체제로 기획·연출·촬영·최종 편집까지 완수했습니다.',
         details: [
           '졸업전시회 관람객에게 선보일 단편영화를 1인 제작 체제로 완성해야 했습니다.',
-          '철저한 툴 계획과 소품 디테일 참고로 1인 제작 환경에서 발생할 수 있는 현장 리스크를 줄였습니다.',
+          '철저한 사전 촬영 계획과 소품 디테일 점검으로 1인 제작 환경에서 발생할 수 있는 현장 리스크를 줄였습니다.',
           '시나리오와 연출 콘셉트를 설정하고 동선·소품·앵글을 사전 시뮬레이션한 뒤 촬영과 최종 편집을 완수했습니다.',
           '부산디자인진흥원 졸업전시회에 단편영화를 성공적으로 상영하고 전시했습니다.'
         ],
@@ -434,7 +422,7 @@
           '교수, 동기와 함께 3인 소수 팀으로 외국어교육원의 공식 홍보영상 제작을 진행했습니다.',
           '시설과 수업, 프로그램, 숙소 등 핵심 인프라를 설득력 있게 소개해야 했습니다.',
           '시설 나열을 넘어 "왜 이곳을 선택해야 하는가"에 답하는 메시지와 흐름을 만드는 데 집중했습니다.',
-          '시나리오와 스크립트를 작성, 장소·배우 섭외, 촬영과 후반 작업까지 제작 전반을 공동 수행했습니다.',
+          '시나리오와 스크립트 작성부터 장소·배우 섭외, 촬영과 후반 작업까지 제작 전반을 공동 수행했습니다.',
           '밀도 높은 협업으로 영상을 완성해 인제대학교 외국어교육원 공식 홈페이지에 공개했습니다.'
         ],
         videoUrl: ''
@@ -493,7 +481,7 @@
       {
         num: '01',
         title: '장면을 하나의 경험으로 만드는 연출 철학으로 대중의 몰입을 이끌다',
-        body: '대학 시절 인제대학교 공식 홍보영상 《인제전2》 촬영과 외국어교육원 홍보영상 제작에 주도적으로 참여하며, 영상이 지닌 설득력과 메시지 전달력에 깊이 매료되었습니다. 단순한 정보 나열을 넘어 시청자가 공감하고 여운을 느끼게 만드는 연출 디렉터로 성장하고자 지원했습니다. 그동안 현장에서 다져온 촬영 및 후반 편집 역량, 그리고 기획 단계부터 참여한 실무 경험을 바탕으로, 귀사의 브랜드 가치를 직관적이고 감각적인 영상 언어로 시각화하는 데 기여하겠습니다.'
+        body: '대학 시절 인제대학교 공식 홍보영상 《인제전2》 촬영과 외국어교육원 홍보영상 제작에 주도적으로 참여하며, 영상이 지닌 설득력과 메시지 전달력에 깊이 매료되었습니다. 단순한 정보 나열을 넘어 시청자가 공감하고 여운을 느끼게 만드는 연출 디렉터로 성장하고자 지원했습니다. 그동안 현장에서 다져온 촬영 및 후반 편집 역량, 그리고 기획 단계부터 참여한 실무 경험을 바탕으로, 브랜드와 콘텐츠의 가치를 직관적이고 감각적인 영상 언어로 시각화하는 데 기여하겠습니다.'
       },
       {
         num: '02',
@@ -503,7 +491,7 @@
       {
         num: '03',
         title: '기획부터 후반 편집까지 전 과정을 총괄하며 검증받은 현장 실무 역량',
-        body: '멀티미디어학부 모션미디어전공에서 영상 제작 전반의 파이프라인을 체계적으로 익혔습니다. 특히 부산디자인진흥원 졸업전시회 단편영화 제작을 1인 체제로 총괄하며 기획, 연출, 촬영, 최종 편집까지 전 과정을 주도했습니다. 한정된 자원과 시간 속에서 리스크를 최소화하기 위해 촬영 전 동선과 소품 세팅, 앵글 구성을 치밀하게 시뮬레이션하였고, 리듬감 있는 시퀀스 구성으로 관람객에게 메시지를 명확히 전달했습니다. 또한 경남 창작캠프 영상 제작에서도 감각적인 숏폼 연출력을 인정받아 수상의 영예를 안았습니다. 이러한 실전 경험을 통해 다진 탄탄한 툴 숙련도와 현장 디렉팅 역량을 바탕으로, 실무 현장에서 즉각 전력으로 활약하겠습니다.'
+        body: '멀티미디어학부 모션미디어 전공에서 영상 제작 전반의 파이프라인을 체계적으로 익혔습니다. 특히 부산디자인진흥원 졸업전시회 단편영화 제작을 1인 체제로 총괄하며 기획, 연출, 촬영, 최종 편집까지 전 과정을 주도했습니다. 한정된 자원과 시간 속에서 리스크를 최소화하기 위해 촬영 전 동선과 소품 세팅, 앵글 구성을 치밀하게 시뮬레이션하였고, 리듬감 있는 시퀀스 구성으로 관람객에게 메시지를 명확히 전달했습니다. 또한 경남 창작캠프 영상 제작에서도 감각적인 숏폼 연출력을 인정받아 수상의 영예를 안았습니다. 이러한 실전 경험을 통해 다진 탄탄한 툴 숙련도와 현장 디렉팅 역량을 바탕으로, 실무 현장에서 즉각 전력으로 활약하겠습니다.'
       },
       {
         num: '04',
@@ -603,10 +591,7 @@
               allowfullscreen></iframe>
           </div>`;
         extWrap.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-400/30 font-medium">YouTube에서 바로 보기 ↗</a>
-            <span class="text-[11px] text-slate-400">로컬 파일(file://)이나 미리보기에서 153 오류가 뜨면 위 버튼으로 열거나 웹 서버에 올려 확인해 주세요.</span>
-          </div>`;
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-400/30 font-medium">YouTube에서 바로 보기 ↗</a>`;
         return;
       }
 
@@ -643,13 +628,12 @@
           <div class="w-14 h-14 rounded-full bg-white/5 border border-white/15 flex items-center justify-center mb-3 text-amber-400">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <p class="text-sm font-semibold text-white">영상 링크 또는 파일이 아직 연결되지 않았습니다</p>
+          <p class="text-sm font-semibold text-white">공개용 영상 정리 중입니다</p>
           <p class="text-xs text-slate-400 mt-1.5 max-w-md leading-relaxed">
-            아래 버튼으로 로컬 영상 파일을 선택하거나 YouTube 링크를 입력해 바로 재생해 볼 수 있습니다.
-            영구 반영은 코드 상단 <span class="font-mono-code text-amber-300">PROJECTS</span> 배열의 <span class="font-mono-code text-amber-300">videoUrl</span>에 입력해 주세요.
+            아래 프로젝트 상세 내용에서 제작 과정과 담당 역할을 먼저 확인하실 수 있습니다.
           </p>
         </div>`;
-      extWrap.innerHTML = '<span class="text-slate-400">연결된 외부 영상 링크 없음</span>';
+      extWrap.innerHTML = '<span class="text-slate-400">영상 업로드 준비 중</span>';
     }
 
     function openProjectModal(projectId) {
@@ -666,7 +650,6 @@
       document.getElementById('modalTypeBadge').textContent = project.categoryLabel;
       document.getElementById('modalTitle').textContent = project.title;
       document.getElementById('modalRole').textContent = `담당 역할: ${project.role}`;
-      document.getElementById('ytUrlInput').value = project.videoUrl || '';
 
       const detailsEl = document.getElementById('modalDetails');
       detailsEl.innerHTML = project.details.map(line =>
@@ -838,28 +821,7 @@
         }
       });
 
-      document.getElementById('localVideoInput').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-        activeObjectUrl = URL.createObjectURL(file);
-        renderVideoStage(activeObjectUrl, true);
-      });
 
-      document.getElementById('ytTestBtn').addEventListener('click', () => {
-        const val = document.getElementById('ytUrlInput').value.trim();
-        if (!val) {
-          showToast('YouTube 링크를 입력해 주세요.');
-          return;
-        }
-        if (!extractYoutubeId(val) && !extractDriveId(val)) {
-          showToast('올바른 YouTube 또는 Google Drive 영상 URL을 입력해 주세요.');
-          return;
-        }
-        if (currentModalProject) currentModalProject.videoUrl = val;
-        renderVideoStage(val, false);
-        renderWorksGrid();
-      });
 
       document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
