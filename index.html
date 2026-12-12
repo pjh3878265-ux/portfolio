@@ -703,6 +703,37 @@
       `).join('');
     }
 
+    function getCardThumbnailHtml(p) {
+      const urls = [];
+      if (p.videoUrl) urls.push(p.videoUrl);
+      if (Array.isArray(p.videos)) {
+        p.videos.forEach(v => { if (v.url) urls.push(v.url); });
+      }
+      const ytIds = urls.map(extractYoutubeId).filter(Boolean);
+      if (ytIds.length >= 2) {
+        return `
+          <div class="absolute inset-0 grid grid-cols-2 gap-0.5 bg-black">
+            ${ytIds.slice(0, 2).map(id => `
+              <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg"
+                   onerror="if(this.src.includes('maxresdefault')){this.src='https://i.ytimg.com/vi/${id}/mqdefault.jpg';}"
+                   alt="${p.title} 썸네일"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            `).join('')}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0b0f]/90 via-[#0a0b0f]/35 to-[#0a0b0f]/65"></div>`;
+      }
+      if (ytIds.length === 1) {
+        const id = ytIds[0];
+        return `
+          <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg"
+               onerror="if(this.src.includes('maxresdefault')){this.src='https://i.ytimg.com/vi/${id}/mqdefault.jpg';}"
+               alt="${p.title} 썸네일"
+               class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0b0f]/90 via-[#0a0b0f]/35 to-[#0a0b0f]/65"></div>`;
+      }
+      return '';
+    }
+
     function renderWorksGrid() {
       const grid = document.getElementById('worksGrid');
       const filtered = currentFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
@@ -712,14 +743,15 @@
           class="work-card card-hover group rounded-2xl bg-[#12141b] border border-white/10 overflow-hidden cursor-pointer flex flex-col justify-between">
           <div>
             <!-- Cinematic Card Header Frame -->
-            <div class="relative h-40 sm:h-44 bg-gradient-to-br from-[#191d28] via-[#11141c] to-[#0b0d12] p-5 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+            <div class="relative aspect-video bg-gradient-to-br from-[#191d28] via-[#11141c] to-[#0b0d12] p-5 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+              ${getCardThumbnailHtml(p)}
               <div class="flex items-center justify-between gap-2 relative z-10">
-                <span class="font-mono-code text-xs tracking-widest text-amber-400">PROJECT ${p.id}</span>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-400/25">${p.badge}</span>
+                <span class="px-2 py-0.5 rounded bg-black/50 backdrop-blur-sm font-mono-code text-xs tracking-widest text-amber-400">PROJECT ${p.id}</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-sky-500/25 backdrop-blur-sm text-sky-200 border border-sky-400/35">${p.badge}</span>
               </div>
               <div class="flex items-end justify-between gap-4 relative z-10">
-                <span class="text-xs font-mono-code text-slate-400">${p.categoryLabel}</span>
-                <div class="w-10 h-10 rounded-full bg-white/10 group-hover:bg-amber-400 group-hover:text-slate-950 text-white flex items-center justify-center transition-colors">
+                <span class="px-2 py-0.5 rounded bg-black/50 backdrop-blur-sm text-xs font-mono-code text-slate-200">${p.categoryLabel}</span>
+                <div class="w-11 h-11 rounded-full bg-black/60 backdrop-blur-sm border border-white/20 group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-300 text-white flex items-center justify-center transition-colors">
                   <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
               </div>
