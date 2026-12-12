@@ -53,6 +53,18 @@
     .animate-fade-up {
       animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400/20 selection:text-amber-200">
@@ -144,7 +156,7 @@
   </section>
 
   <!-- Project Experience / Works Section -->
-  <section id="works" class="py-20 sm:py-24 border-b border-white/10">
+  <section id="works" class="reveal py-20 sm:py-24 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
         <div>
@@ -166,11 +178,18 @@
   </section>
 
   <!-- Cover Letter / Directing Philosophy -->
-  <section id="about" class="py-20 sm:py-24 bg-[#0d0f15] border-b border-white/10">
+  <section id="about" class="reveal py-20 sm:py-24 bg-[#0d0f15] border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-12">
-        <p class="font-mono-code text-xs tracking-widest uppercase text-amber-400 mb-2">03 / Cover Letter · 2026</p>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">자기소개서 &amp; 연출 철학</h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono-code text-xs tracking-widest uppercase text-amber-400 mb-2">03 / Cover Letter · 2026</p>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">자기소개서 &amp; 연출 철학</h2>
+          <p class="text-sm text-slate-400 mt-2">핵심 문장을 먼저 확인하고, 필요한 항목을 눌러 상세 내용을 펼쳐 보실 수 있습니다.</p>
+        </div>
+        <button id="toggleAllCoverBtn" type="button"
+          class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm text-slate-200 font-medium transition-colors cursor-pointer shrink-0">
+          전체 펼치기
+        </button>
       </div>
 
       <div id="coverLetterGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -178,7 +197,7 @@
   </section>
 
   <!-- Skills & Education -->
-  <section id="skills" class="py-20 sm:py-24 border-b border-white/10">
+  <section id="skills" class="reveal py-20 sm:py-24 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="mb-12">
         <p class="font-mono-code text-xs tracking-widest uppercase text-amber-400 mb-2">04 / Education &amp; Skills</p>
@@ -237,7 +256,7 @@
   </section>
 
   <!-- Contact & Resume Download -->
-  <section id="contact" class="py-20 sm:py-24 bg-[#0d0f15]">
+  <section id="contact" class="reveal py-20 sm:py-24 bg-[#0d0f15]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div class="lg:col-span-7 rounded-2xl bg-[#12141b] border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
@@ -481,21 +500,25 @@
       {
         num: '01',
         title: '장면을 하나의 경험으로 만드는 연출 철학으로 대중의 몰입을 이끌다',
+        highlight: '단순한 정보 나열을 넘어 시청자가 공감하고 여운을 느끼게 만드는 연출 디렉터로 성장하고자 합니다.',
         body: '대학 시절 인제대학교 공식 홍보영상 《인제전2》 촬영과 외국어교육원 홍보영상 제작에 주도적으로 참여하며, 영상이 지닌 설득력과 메시지 전달력에 깊이 매료되었습니다. 단순한 정보 나열을 넘어 시청자가 공감하고 여운을 느끼게 만드는 연출 디렉터로 성장하고자 지원했습니다. 그동안 현장에서 다져온 촬영 및 후반 편집 역량, 그리고 기획 단계부터 참여한 실무 경험을 바탕으로, 브랜드와 콘텐츠의 가치를 직관적이고 감각적인 영상 언어로 시각화하는 데 기여하겠습니다.'
       },
       {
         num: '02',
         title: '작업의 완성도를 높이는 꼼꼼함과, 상호 신뢰를 바탕으로 효율성을 찾는 태도',
+        highlight: '공동 작업 관리 시트와 상호 교차 검수 프로세스로 꼼꼼함과 협업 효율의 균형을 맞춥니다.',
         body: '제 장점은 영상의 디테일과 오디오 싱크, 자막 오탈자까지 끝까지 놓치지 않는 꼼꼼함입니다. 하지만 이러한 성향이 지나친 나머지, 이미 확인한 작업을 스스로 믿지 못하거나 팀원이 완료해 준 파트까지 재차 확인하느라 불필요한 시간을 쏟는 단점이 있습니다. 이를 보완하기 위해 공동 작업 관리 시트를 도입해 파트별 체크리스트를 명확히 기록하고, 팀원들의 역량을 신뢰하며 상호 교차 검수하는 프로세스를 정착시켰습니다. 신중함을 무기로 철저한 검수를 거치되, 체계적인 협업 태도로 효율적인 제작 환경을 만들어 가겠습니다.'
       },
       {
         num: '03',
         title: '기획부터 후반 편집까지 전 과정을 총괄하며 검증받은 현장 실무 역량',
+        highlight: '1인 단편영화 총괄부터 수상작 숏폼 연출까지, 기획·촬영·편집 전 과정을 현장 경험으로 검증했습니다.',
         body: '멀티미디어학부 모션미디어 전공에서 영상 제작 전반의 파이프라인을 체계적으로 익혔습니다. 특히 부산디자인진흥원 졸업전시회 단편영화 제작을 1인 체제로 총괄하며 기획, 연출, 촬영, 최종 편집까지 전 과정을 주도했습니다. 한정된 자원과 시간 속에서 리스크를 최소화하기 위해 촬영 전 동선과 소품 세팅, 앵글 구성을 치밀하게 시뮬레이션하였고, 리듬감 있는 시퀀스 구성으로 관람객에게 메시지를 명확히 전달했습니다. 또한 경남 창작캠프 영상 제작에서도 감각적인 숏폼 연출력을 인정받아 수상의 영예를 안았습니다. 이러한 실전 경험을 통해 다진 탄탄한 툴 숙련도와 현장 디렉팅 역량을 바탕으로, 실무 현장에서 즉각 전력으로 활약하겠습니다.'
       },
       {
         num: '04',
         title: 'Meshy AI와 생성형 파이프라인 도입으로 3D 애니메이션의 완성도와 효율을 극대화하다',
+        highlight: 'Meshy AI와 생성형 파이프라인을 실전 프로젝트에 도입해 3D·무대 영상의 완성도와 효율을 높였습니다.',
         body: '숏폼 중심의 시청 환경과 장기 프로젝트 속에서 최신 AI 기술을 작업에 적극 도입해 제작 효율과 시각적 완성도를 동시에 높여왔습니다. 경남콘텐츠랩 3D 애니메이션 제작 시 Meshy AI를 활용해 캐릭터 및 배경의 3D 모델링 소스를 생성하고 텍스처링 작업을 효율화했습니다. 또한 9개월간 진행된 오페라 무대 백그라운드 영상 제작(40~50인 대규모 프로젝트)에서는, 무대 환경에 최적화된 안정적인 비주얼을 구현하기 위해 수많은 프롬프트 테스트와 반복적인 수정 과정을 거치며 AI 소스의 이질감을 극복했습니다. 이처럼 AI를 단순 도구가 아닌 창작의 폭을 넓히는 파트너로 활용하여, 트렌디하고 차별화된 영상 콘텐츠를 제작해 내는 실전 역량을 갖추고 있습니다.'
       }
     ];
@@ -687,6 +710,13 @@
     }
 
     function getCardThumbnailHtml(p) {
+      if (p.thumbnail) {
+        return `
+          <img src="${p.thumbnail}"
+               alt="${p.title} 썸네일"
+               class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0a0b0f]/80 via-transparent to-[#0a0b0f]/55"></div>`;
+      }
       const urls = [];
       if (p.videoUrl) urls.push(p.videoUrl);
       if (Array.isArray(p.videos)) {
@@ -756,15 +786,33 @@
       `).join('');
     }
 
+    const expandedCoverItems = new Set();
+
     function renderCoverLetter() {
       const container = document.getElementById('coverLetterGrid');
-      container.innerHTML = COVER_LETTER.map(item => `
-        <article class="rounded-2xl bg-[#12141b] border border-white/10 p-6 sm:p-7">
-          <div class="font-mono-code text-xs text-amber-400 mb-2">${item.num}</div>
-          <h3 class="text-base sm:text-lg font-bold text-white leading-snug mb-3">${item.title}</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">${item.body}</p>
-        </article>
-      `).join('');
+      container.innerHTML = COVER_LETTER.map(item => {
+        const isOpen = expandedCoverItems.has(item.num);
+        return `
+        <article class="rounded-2xl bg-[#12141b] border ${isOpen ? 'border-amber-400/40' : 'border-white/10'} p-6 sm:p-7 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono-code text-xs text-amber-400">${item.num}</span>
+              <button type="button" data-cover-num="${item.num}" aria-expanded="${isOpen}"
+                class="cover-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-amber-300 border border-white/10 transition-colors cursor-pointer">
+                <span>${isOpen ? '접기' : '상세 보기'}</span>
+                <svg class="w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug mb-2.5">${item.title}</h3>
+            <p class="text-sm text-amber-100/90 leading-relaxed font-medium">${item.highlight}</p>
+            ${isOpen ? `<div class="mt-4 pt-4 border-t border-white/10"><p class="text-sm text-slate-300 leading-relaxed">${item.body}</p></div>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+
+      const allOpen = expandedCoverItems.size === COVER_LETTER.length;
+      const toggleAllBtn = document.getElementById('toggleAllCoverBtn');
+      if (toggleAllBtn) toggleAllBtn.textContent = allOpen ? '전체 접기' : '전체 펼치기';
     }
 
     function initEvents() {
@@ -841,10 +889,46 @@
       });
     }
 
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
+      targets.forEach(el => observer.observe(el));
+    }
+
+    document.getElementById('coverLetterGrid').addEventListener('click', e => {
+      const btn = e.target.closest('.cover-toggle-btn');
+      if (!btn) return;
+      const num = btn.dataset.coverNum;
+      if (expandedCoverItems.has(num)) expandedCoverItems.delete(num);
+      else expandedCoverItems.add(num);
+      renderCoverLetter();
+    });
+
+    document.getElementById('toggleAllCoverBtn').addEventListener('click', () => {
+      if (expandedCoverItems.size === COVER_LETTER.length) {
+        expandedCoverItems.clear();
+      } else {
+        COVER_LETTER.forEach(item => expandedCoverItems.add(item.num));
+      }
+      renderCoverLetter();
+    });
+
     renderSelectedStrip();
     renderWorksGrid();
     renderCoverLetter();
     initEvents();
+    initScrollReveal();
   </script>
 </body>
 </html>
